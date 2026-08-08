@@ -1,28 +1,27 @@
-
 <?php
 session_start();
-
-require_once 'data.php'; 
+require_once 'data.php';
 
 if (!isset($_SESSION['liste_livres'])) {
     $_SESSION['liste_livres'] = isset($livres) ? $livres : [];
 }
 
 if (isset($_POST['ajout'])) {
+  
     $nouveau_livre = [
         'id'           => $_POST['id'],
         'titre'        => $_POST['titre'],
-        'Id_auteur'    => $_POST['Auteur'],    
-        'Id_catégorie' => $_POST['categorie'] 
+        'auteur_id'    => $_POST['auteur_id'],
+        'categorie_id' => $_POST['categorie_id']
     ];
 
     $_SESSION['liste_livres'][] = $nouveau_livre;
 
     header('Location: livre.php');
-    exit(); 
+    exit();
 }
 
-require_once 'nav.php'; 
+require_once 'nav.php';
 ?>
 
 
@@ -41,7 +40,7 @@ require_once 'nav.php';
 
 <body>
 
- <div class="h-20 w-320 ml-6  mt-3 rounded-2xl bg-yellow-900 fixed top-0 flex">
+    <div class="h-20 w-320 ml-6  mt-3 rounded-2xl bg-yellow-900 fixed top-0 flex">
         <div class="text-white   justify-arround items-center p-6">
             <a href="">
                 <h1 class="text-2xl font-bold ml-20 cursor-pointer">Bibliothéque</h1>
@@ -70,7 +69,7 @@ require_once 'nav.php';
             <li>
                 <a href="ajoutlivre.php"
                     class="bg-white px-4  text-yellow-900 py-2 rounded-lg hover:bg-yellow-400 ml-57">
-                    + Ajouter 
+                    + Ajouter
                 </a>
             </li>
 
@@ -78,35 +77,48 @@ require_once 'nav.php';
     </div>
 
 
-       <div class="w-full max-w-6xl mx-auto mt-35 border border-yellow-600 shadow-3xl rounded-2xl p-6 bg-white">
-    <table class="w-full border-collapse border border-gray-300">
-        <thead>
-            <tr class="bg-gray-100">
-                <th class="border p-3">ID</th>
-                <th class="border p-3">Titre</th>
-                <th class="border p-3">Id_auteur</th>
-                <th class="border p-3">Id_catégorie</th>
-            </tr>
-        </thead>
-        <tbody class="divide-y divide-gray-200">
-            <?php if (!empty($_SESSION['liste_livres'])): ?>
-                <?php foreach ($_SESSION['liste_livres'] as $livre): ?>
-                    <tr class="hover:bg-gray-50">
-                        <td class="border p-3 text-center font-semibold"><?php echo htmlspecialchars($livre['id']); ?></td>
-                        <td class="border p-3"><?php echo htmlspecialchars($livre['titre']); ?></td>
-                        <td class="border p-3"><?php echo htmlspecialchars($livre['Auteur']); ?></td>
-                        <td class="border p-3"><?php echo htmlspecialchars($livre['categorie']); ?></td>
+    <div><h1 class="mt-40  ml-25 font-bold text-2xl">Listes des livres</h1>
+    <p class=" ml-25 mt-5">Découvrez tous nos titres actuellement disponibles en librairie.</p>
+</div>
+
+
+    <div class="w-full max-w-6xl mx-auto mt-10 border border-yellow-600 shadow-3xl rounded-2xl p-6 bg-white">
+        <table class="w-full border-collapse border border-gray-300">
+            <thead>
+                <tr class="bg-gray-100">
+                    <th class="border p-3">ID</th>
+                    <th class="border p-3">Titre</th>
+                    <th class="border p-3">Id_auteur</th>
+                    <th class="border  p-3">Id_catégorie</th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php foreach ($_SESSION['liste_livres'] as $livres) { ?>
+                    <tr>
+
+                        <td class="border p-3">
+                            <?= $livres["id"] ?>
+                        </td>
+
+                        <td class="border p-3">
+                            <?= $livres["titre"] ?>
+                        </td>
+
+                        <td class="border p-3">
+                            <?= $livres["auteur_id"] ?>
+                        </td>
+
+                        <td class="border p-3">
+                            <?= $livres["categorie_id"] ?>
+                        </td>
 
                     </tr>
-                <?php endforeach; ?>
-            <?php else: ?>
-                <tr>
-                    <td colspan="4" class="border p-6 text-center text-gray-500 italic">Aucun livre enregistré.</td>
-                </tr>
-            <?php endif; ?>
-        </tbody>
-    </table>
-</div>
+
+                <?php } ?>
+
+            </tbody>
+        </table>
+    </div>
 
 </body>
 

@@ -13,9 +13,7 @@ require_once 'nav.php';
 </head>
 
 <body>
-
-
-    <div class="h-20 w-320 ml-6  mt-3 rounded-2xl bg-yellow-900 fixed top-0 flex">
+<div class="h-20 w-320 ml-6  mt-3 rounded-2xl bg-yellow-900 fixed top-0 flex">
         <div class="text-white   justify-arround items-center p-6">
             <a href="">
                 <h1 class="text-2xl font-bold ml-20 cursor-pointer">Bibliothéque</h1>
@@ -30,7 +28,7 @@ require_once 'nav.php';
             </li>
 
             <li>
-                <a href="categorie.php">
+                <a href="categorie.php">  
                     Catégories
                 </a>
             </li>
@@ -90,7 +88,7 @@ require_once 'nav.php';
                 </label>
                 <input
                     type="text"
-                    name="Auteur"
+                    name="auteur_id"
                     class="w-full border rounded-lg p-3 mt-2 outline-none focus:border-sky-900"
                     placeholder="Entrer l'id de l'auteur">
 
@@ -106,7 +104,7 @@ require_once 'nav.php';
 
                 <input
                     type="text"
-                    name="categorie"
+                    name="categorie_id"
                     class="w-full border rounded-lg p-3 mt-2 outline-none focus:border-sky-900"
                     placeholder="Entrer l'id du catégorie">
 

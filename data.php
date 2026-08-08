@@ -1,4 +1,5 @@
 <?php
+session_start();
 
 $categories = [
     ["id" => 1, "libelle" => "Roman"],
@@ -20,7 +21,7 @@ $auteurs = [
     [
         "id" => 2,
         "nom" => "Fall",
-        "prenom" => "Awa",
+        "prenom" => "Ousmane",
         "email" => "awa@gmail.com",
         "tel" => "772223344",
         "photo" => "https://st3.depositphotos.com/15648834/17930/v/450/depositphotos_179308454-stock-illustration-unknown-person-silhouette-glasses-profile.jpg"
@@ -59,20 +60,21 @@ $livres = [
         "categorie_id" => 1
     ],
 
-     [
+    [
         "id" => 4,
         "titre" => "Sous l'orage",
-        "auteur_id" => 4,
+        "auteur_id" => 1,
         "categorie_id" => 1
     ]
 
 ];
+
 if (!isset($_SESSION['liste_livres'])) {
-    $_SESSION['liste_livres'] = [$livres];
-}
-if (!isset($_SESSION["categories"])) {
-    $_SESSION["categories"]=$categories;
+    $_SESSION['liste_livres'] = $livres;
 }
 
+if (!isset($_SESSION["liste_categorie"])) {
+    $_SESSION["liste_categorie"] = $categories;
+}
 
 ?>
